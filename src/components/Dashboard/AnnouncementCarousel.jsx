@@ -83,70 +83,79 @@ export default function AnnouncementCarousel() {
                 </button>
 
                 {/* Slide Display */}
-                <div style={{ width: '100%', overflow: 'hidden', borderRadius: 'var(--radius-lg)' }}>
+                <div style={{
+                    width: '100%',
+                    position: 'relative',
+                    paddingBottom: '56.25%', // 16:9 Aspect Ratio
+                    height: 0,
+                    overflow: 'hidden',
+                    borderRadius: 'var(--radius-lg)',
+                    backgroundColor: '#000' // Better for videos/images
+                }}>
+                    <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflowY: 'auto' }}>
 
-                    {/* VIDEO TYPE */}
-                    {currentSlide.type === 'video' && (
-                        <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
+                        {/* VIDEO TYPE */}
+                        {currentSlide.type === 'video' && (
                             <iframe
-                                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                                style={{ width: '100%', height: '100%' }}
                                 src={currentSlide.src}
                                 title={currentSlide.title}
                                 frameBorder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowFullScreen
                             ></iframe>
-                        </div>
-                    )}
+                        )}
 
-                    {/* IMAGE TYPE */}
-                    {currentSlide.type === 'image' && (
-                        <div style={{ width: '100%', height: 'auto' }}>
-                            <img src={currentSlide.src} alt={currentSlide.title} style={{ width: '100%', height: 'auto', objectFit: 'contain' }} />
-                        </div>
-                    )}
+                        {/* IMAGE TYPE */}
+                        {currentSlide.type === 'image' && (
+                            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' }}>
+                                <img src={currentSlide.src} alt={currentSlide.title} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                            </div>
+                        )}
 
-                    {/* NEWS TYPE */}
-                    {currentSlide.type === 'news' && (
-                        <div style={{
-                            padding: '40px',
-                            backgroundColor: '#f8fafc',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            textAlign: 'center',
-                            gap: '20px',
-                            minHeight: '300px',
-                            justifyContent: 'center'
-                        }}>
-                            <h4 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--color-primary)' }}>
-                                {currentSlide.title}
-                            </h4>
-                            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '800px' }}>
-                                {currentSlide.description}
-                            </p>
-                            <a
-                                href={currentSlide.link}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="hover-lift"
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '8px',
-                                    padding: '12px 24px',
-                                    backgroundColor: 'var(--color-primary)',
-                                    color: 'white',
-                                    borderRadius: 'var(--radius-full)',
-                                    fontWeight: '600',
-                                    textDecoration: 'none'
-                                }}
-                            >
-                                Habere Git <ExternalLink size={16} />
-                            </a>
-                        </div>
-                    )}
+                        {/* NEWS TYPE */}
+                        {currentSlide.type === 'news' && (
+                            <div style={{
+                                width: '100%',
+                                height: '100%',
+                                padding: '40px',
+                                backgroundColor: '#f8fafc',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                textAlign: 'center',
+                                gap: '20px'
+                            }}>
+                                <h4 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--color-primary)' }}>
+                                    {currentSlide.title}
+                                </h4>
+                                <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '800px' }}>
+                                    {currentSlide.description}
+                                </p>
+                                <a
+                                    href={currentSlide.link}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="hover-lift"
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '8px',
+                                        padding: '12px 24px',
+                                        backgroundColor: 'var(--color-primary)',
+                                        color: 'white',
+                                        borderRadius: 'var(--radius-full)',
+                                        fontWeight: '600',
+                                        textDecoration: 'none'
+                                    }}
+                                >
+                                    Habere Git <ExternalLink size={16} />
+                                </a>
+                            </div>
+                        )}
 
+                    </div>
                 </div>
 
                 {/* Right Arrow */}

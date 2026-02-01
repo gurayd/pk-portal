@@ -72,7 +72,7 @@ export default function Dashboard() {
                                 style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', color: view === 'LOCATIONS' ? 'var(--text-primary)' : 'var(--text-secondary)' }}
                                 className={view !== 'LOCATIONS' ? 'hover-underline' : ''}
                             >
-                                <Home size={16} /> Şubeler
+                                <Home size={16} /> Adresler
                             </div>
 
                             {selectedLocation && (
@@ -147,7 +147,7 @@ export default function Dashboard() {
                     )}
 
                 </main>
-            </Container>
+            </Container >
         </>
     );
 }
