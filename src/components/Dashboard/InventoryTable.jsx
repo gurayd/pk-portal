@@ -8,6 +8,13 @@ export default function InventoryTable({ items, categoryName, onDownload }) {
         return { text: 'Sakıncalı', icon: <AlertTriangle size={18} color="var(--color-danger)" /> };
     };
 
+    const getDaysRemaining = (nextDate) => {
+        const today = new Date();
+        const next = new Date(nextDate);
+        const diffTime = next - today;
+        return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    };
+
     return (
         <div style={{
             backgroundColor: 'var(--color-surface)',
@@ -27,6 +34,8 @@ export default function InventoryTable({ items, categoryName, onDownload }) {
                             {/* Removed Ekipman Bilgisi Column */}
                             <th style={{ padding: '16px', fontWeight: '600' }}>Marka / Seri No</th>
                             <th style={{ padding: '16px', fontWeight: '600' }}>Bulunduğu Yer</th>
+                            <th style={{ padding: '16px', fontWeight: '600' }}>Kontrol Tarihi</th>
+                            <th style={{ padding: '16px', fontWeight: '600' }}>Geri Sayım</th>
                             <th style={{ padding: '16px', fontWeight: '600' }}>Eksiklikler</th>
                             <th style={{ padding: '16px', fontWeight: '600' }}>Sonuç</th>
                             <th style={{ padding: '16px', fontWeight: '600' }}>Periyodik Kontrol Raporu</th>
@@ -35,13 +44,24 @@ export default function InventoryTable({ items, categoryName, onDownload }) {
                     <tbody>
                         {items.length === 0 ? (
                             <tr>
-                                <td colSpan="5" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                                <td colSpan="7" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-secondary)' }}>
                                     Bu kategoride kayıtlı ekipman bulunamadı.
                                 </td>
                             </tr>
                         ) : (
                             items.map((item) => {
                                 const statusInfo = getStatusDisplay(item.reportStatus);
+                                const daysRemaining = getDaysRemaining(item.nextControlDate);
+
+                                let countdownStyle = { fontWeight: '600' };
+                                if (daysRemaining < 0) {
+                                    countdownStyle.color = 'var(--color-danger)';
+                                } else if (daysRemaining < 10) {
+                                    countdownStyle.color = '#eab308'; // Warning Yellow
+                                } else {
+                                    countdownStyle.color = 'var(--color-success)';
+                                }
+
                                 return (
                                     <tr key={item.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
                                         {/* Removed item.name usage here */}
@@ -52,6 +72,15 @@ export default function InventoryTable({ items, categoryName, onDownload }) {
                                             </div>
                                         </td>
                                         <td style={{ padding: '16px' }}>{item.place}</td>
+                                        <td style={{ padding: '16px', fontFamily: 'monospace' }}>{item.controlDate || '-'}</td>
+                                        <td style={{ padding: '16px' }}>
+                                            <span style={countdownStyle}>
+                                                {daysRemaining < 0
+                                                    ? `${Math.abs(daysRemaining)} Gün Geçti`
+                                                    : `${daysRemaining} Gün`
+                                                }
+                                            </span>
+                                        </td>
                                         <td style={{ padding: '16px' }}>
                                             {item.deficiencies.length > 0 ? (
                                                 <ul style={{ listStyleType: 'disc', paddingLeft: '16px', color: 'var(--color-danger)', fontSize: '0.85rem' }}>

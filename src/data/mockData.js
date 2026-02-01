@@ -80,6 +80,38 @@ const generateInventory = () => {
           deficiencies.push(possibleDeficiencies[Math.floor(Math.random() * possibleDeficiencies.length)]);
         }
 
+        // Generate random control dates to simulate different countdown scenarios
+        const today = new Date();
+        // Randomly determine scenario: 0=normal, 1=upcoming(<10 days), 2=overdue
+        const scenario = Math.random();
+
+        let controlDate = new Date(today);
+        let nextControlDate = new Date(today);
+
+        if (scenario < 0.1) {
+          // Overdue (negative)
+          // Next control date was 1-30 days ago
+          nextControlDate.setDate(today.getDate() - Math.floor(Math.random() * 30) - 1);
+        } else if (scenario < 0.2) {
+          // Upcoming (<10 days)
+          const daysToAdd = Math.floor(Math.random() * 10);
+          nextControlDate.setDate(today.getDate() + daysToAdd);
+        } else {
+          // Normal (10+ days)
+          // Next control date is randomly 10 to 300 days in future
+          const daysToAdd = Math.floor(Math.random() * 290) + 11;
+          nextControlDate.setDate(today.getDate() + daysToAdd);
+        }
+
+        // Set controlDate to be exactly 3 months (90 days) before nextControlDate
+        controlDate.setFullYear(nextControlDate.getFullYear());
+        controlDate.setMonth(nextControlDate.getMonth() - 3);
+        controlDate.setDate(nextControlDate.getDate());
+
+        const formatDate = (date) => {
+          return date.toISOString().split('T')[0];
+        };
+
         items.push({
           id: idCounter++,
           locationId: loc.id,
@@ -90,7 +122,8 @@ const generateInventory = () => {
           place: places[Math.floor(Math.random() * places.length)],
           deficiencies: deficiencies,
           reportStatus: status,
-          lastControl: "2024-05-20"
+          controlDate: formatDate(controlDate),
+          nextControlDate: formatDate(nextControlDate)
         });
       }
     });
